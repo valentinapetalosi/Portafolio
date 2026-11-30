@@ -1,6 +1,6 @@
 <!-- Petalosi · Barra de envío gratis. Google Tag Manager: Etiqueta "HTML personalizado", activador "All Pages".
      Reemplaza por completo el código anterior de la barra.
-     - Lee el subtotal real del carrito (data-priceraw / LS.cart), que sí se actualiza al agregar productos.
+     - Lee el total real del carrito, ya con descuentos (data-priceraw / LS.cart), igual que la barra de regalo.
      - Con el carrito abierto, la barra flotante se oculta y aparece dentro del carrito, justo encima de
        "Iniciar compra", así nunca tapa el botón.
      - La barra flotante no captura toques (pointer-events:none).
@@ -20,19 +20,26 @@
   var META = 250000; // envío gratis desde $250.000
 
   function subtotal() {
-    // 1) El span del subtotal guarda el valor en centavos en data-priceraw y se actualiza con cada cambio.
-    var el = document.querySelector('.js-cart-subtotal[data-priceraw]');
+    // Se usa el TOTAL con descuentos (p. ej. 3x2 en pósters), igual que la barra de regalo de
+    // Tiendanube, para no prometer envío gratis antes de tiempo.
+    // 1) El span del total guarda el valor en centavos en data-priceraw y se actualiza con cada cambio.
+    var el = document.querySelector('#modal-cart .js-cart-total[data-priceraw]') ||
+             document.querySelector('.js-cart-total[data-priceraw]');
     if (el) {
       var raw = parseInt(el.getAttribute('data-priceraw'), 10);
       if (!isNaN(raw)) return Math.round(raw / 100);
     }
     // 2) Objeto del carrito de Tiendanube (también en centavos).
-    if (window.LS && LS.cart && typeof LS.cart.subtotal === 'number') return Math.round(LS.cart.subtotal / 100);
+    if (window.LS && LS.cart) {
+      if (typeof LS.cart.total === 'number') return Math.round(LS.cart.total / 100);
+      if (typeof LS.cart.subtotal === 'number') return Math.round(LS.cart.subtotal / 100);
+    }
     // 3) Último recurso: el texto visible ("$75.000").
-    el = document.querySelector('.js-cart-subtotal') || document.querySelector('.js-cart-widget-total');
+    el = document.querySelector('#modal-cart .js-cart-total') || document.querySelector('.js-cart-widget-total');
     var digits = el ? (el.textContent || '').replace(/[^\d]/g, '') : '';
     return digits ? parseInt(digits, 10) : 0;
   }
+
 
   function mensaje(total) {
     if (total >= META) return '¡Envío gratis desbloqueado! 🌸';
