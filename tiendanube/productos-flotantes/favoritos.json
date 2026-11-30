@@ -1,7 +1,7 @@
 {
   "titulo": "Los favoritos de la semana",
-  "periodo": "2026-11-16 a 2026-11-22",
-  "actualizado": "2026-11-23",
+  "periodo": "2026-11-23 a 2026-11-29",
+  "actualizado": "2026-11-30",
   "productos": [
     {
       "id": "371560569",
@@ -11,7 +11,7 @@
       "desc": "Las mejores ilustraciones del año, para tu mesa de trabajo.",
       "price": "$35.000",
       "old": "",
-      "vendidos": 20
+      "vendidos": 30
     },
     {
       "id": "371560450",
@@ -21,17 +21,17 @@
       "desc": "La estrella de Petalosi. Edición limitada, Colección Deriva.",
       "price": "$50.000",
       "old": "",
-      "vendidos": 12
+      "vendidos": 29
     },
     {
-      "id": "371560771",
-      "name": "Agenda Metamorfósis",
-      "url": "https://www.petalosi.co/productos/agenda-metamorfosis-12r3p/",
-      "image": "https://acdn-us.mitiendanube.com/stores/005/464/701/products/dsc_0216-6e6c7abf313dcd39c917909860198914-480-0.webp",
-      "desc": "Para los momentos de transformación que atravesamos como mujeres.",
+      "id": "371560886",
+      "name": "Agenda Raíces",
+      "url": "https://www.petalosi.co/productos/agenda-raices-1h228/",
+      "image": "https://acdn-us.mitiendanube.com/stores/005/464/701/products/dsc_0226-95deb6efbac6fda97917909858898748-480-0.webp",
+      "desc": "Inspirada en el linaje femenino y en cómo nos cuidamos entre generaciones.",
       "price": "$75.000",
       "old": "",
-      "vendidos": 9
+      "vendidos": 16
     }
   ]
 }
